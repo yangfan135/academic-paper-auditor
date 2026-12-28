@@ -9,6 +9,12 @@ A manuscript can meet the word limit and still bury its findings under lengthy a
 
 ## Get started
 
+For agents supported by the Skills CLI, run
+
+```sh
+npx skills add yangfan135/academic-paper-auditor
+```
+
 Clone the complete folder into a skill location recognized by your agent. For Codex or Gemini CLI, run this from your project root:
 
 ```sh
@@ -38,3 +44,5 @@ This is a text-based workflow with no required scripts or API keys. Source retri
 Use synthetic examples in public issues. Never post confidential manuscripts or participant data.
 
 Maintained by **yangfan135** · [Change log](CHANGELOG.md)
+
+[MIT License](LICENSE)

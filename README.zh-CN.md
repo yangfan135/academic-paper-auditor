@@ -8,6 +8,12 @@
 
 ## 安装
 
+如果你的代理支持 Skills CLI，可运行以下命令安装。
+
+```sh
+npx skills add yangfan135/academic-paper-auditor
+```
+
 在项目根目录运行以下命令。Codex 和 Gemini CLI 可使用这个目录。
 
 ```sh
@@ -31,3 +37,5 @@ Claude Code 用户将命令末尾的目标目录换为 `.claude/skills/academic-
 清单覆盖选题、贡献、理论、方法、伦理、结果、逻辑、表达、引文和投稿终检。请提供 PDF 以检查页数、单字占行和图表布局。原文查阅、数据复算和页面检查取决于所用工具及可用材料。仅凭文风无法认定 AI 使用。
 
 公开反馈请使用虚构示例，避免上传未发表稿件与个人数据。
+
+[MIT License](LICENSE)
