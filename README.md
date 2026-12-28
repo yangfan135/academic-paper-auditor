@@ -1,0 +1,40 @@
+<img src="icon.png" alt="Academic Paper Auditor" width="84">
+
+# Academic Paper Auditor
+
+**62 checks · 10 review areas · English and Chinese reports**  
+[中文说明](README.zh-CN.md) · [Checklist](CHECKLIST.md) · [Example](EXAMPLE.md) · [Report format](REPORT.md)
+
+A manuscript can meet the word limit and still bury its findings under lengthy appendices. A reference can be real and still fail to support the sentence citing it. This [Agent Skill](https://agentskills.io/specification) helps authors spot both problems before submission.
+
+## Get started
+
+Clone the complete folder into a skill location recognized by your agent. For Codex or Gemini CLI, run this from your project root:
+
+```sh
+git clone https://github.com/yangfan135/academic-paper-auditor.git .agents/skills/academic-paper-auditor
+```
+
+For Claude Code, use `.claude/skills/academic-paper-auditor` as the destination. Alternatively, download the ZIP, extract it and rename the folder to `academic-paper-auditor`. Keep SKILL.md and its companion files together. Start a new agent session and attach your manuscript privately.
+
+> Use academic-paper-auditor for a full review. I have no target journal yet. Give me the three most consequential findings first, then account for every checklist ID.
+
+## Choose a review
+
+| Mode | What you receive |
+|---|---|
+| Quick | A selection of checks for early editorial risks |
+| Full | A status for every numbered check |
+| Focused | A targeted audit such as citation support or visual layout |
+| Simulated peer review | A critical reading with prioritized revisions |
+| Revision | A comparison with previous findings and changed passages |
+
+The rubric is in Chinese. Instructions and report labels support bilingual work. Ask for the report in either language. For journal checks, the agent asks once if needed and skips journal-specific rules when no target is given.
+
+## Evidence limits
+
+This is a text-based workflow with no required scripts or API keys. Source retrieval, recalculation and page inspection depend on the host and supplied files. Include a PDF for layout review and source material for claim verification. The report should identify unverified items and sampled coverage. Writing style alone cannot establish AI authorship.
+
+Use synthetic examples in public issues. Never post confidential manuscripts or participant data.
+
+Maintained by **yangfan135** · [Change log](CHANGELOG.md)
