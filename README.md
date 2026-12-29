@@ -7,6 +7,18 @@
 
 A manuscript can meet the word limit and still bury its findings under lengthy appendices. A reference can be real and still fail to support the sentence citing it. This [Agent Skill](https://agentskills.io/specification) helps authors spot both problems before submission.
 
+## Install in ChatGPT desktop
+
+**[Download the complete skill ZIP](https://github.com/user-attachments/files/36931301/academic-paper-auditor-v1.0.0.zip)** · [Open ChatGPT Skills](https://chatgpt.com/skills) · [Release notes](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v1.0.0)
+
+In **Plugins → Skills**, search Installed for **academic paper auditor**. If absent, choose **Add → Upload from your computer** and select the ZIP without extracting it. After the scan, open a new chat and ask for a manuscript review. This standalone package requires no Agensi connection or API key.
+
+### Find Skill search example
+
+> Find Academic Paper Auditor (期刊论文审查助手, 论文检查助手) by yangfan135 on GitHub for ChatGPT desktop. Check whether it is installed first. If missing, show me the standalone ZIP and help me install it in ChatGPT Skills.
+
+The [source](SKILL.md) and [62 checks](CHECKLIST.md) are available for inspection. This release includes the report template and example. For other agents, including Claude Code, see below.
+
 ## Get started
 
 For agents supported by the Skills CLI, run

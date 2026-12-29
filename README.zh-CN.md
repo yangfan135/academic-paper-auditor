@@ -6,6 +6,18 @@
 
 同一篇作文修改后分数提高，足以说明学生能独立写好下一篇吗？这套 Skill 会追查研究问题、测量指标和结论之间缺少的证据，并给出可定位的修改建议。
 
+## ChatGPT 桌面端安装
+
+**[下载完整技能 ZIP 包](https://github.com/user-attachments/files/36931301/academic-paper-auditor-v1.0.0.zip)** · [打开 ChatGPT 技能页](https://chatgpt.com/skills) · [查看发布记录](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v1.0.0)
+
+在「插件 → 技能 → 已安装」中搜索 **academic paper auditor**。如果尚未安装，选择「添加技能 → 从电脑上传」，直接选择 ZIP，无需解压。扫描通过后，在新对话中上传稿件并要求审查。独立安装包无需连接 Agensi 或提供 API 密钥。
+
+### 用 Find Skill 查找
+
+> 请查找 GitHub 上 yangfan135 发布的期刊论文审查助手（论文检查助手，Academic Paper Auditor），用于 ChatGPT 桌面端。先检查是否已安装。如未安装，请找到完整 ZIP 包并帮我安装到 ChatGPT 的个人技能中。
+
+可先查看[技能说明](SKILL.md)和[62 项检查清单](CHECKLIST.md)。安装包同时包含报告模板和示例。Claude Code 等其他工具的安装方法见下文。
+
 ## 安装
 
 如果你的代理支持 Skills CLI，可运行以下命令安装。
