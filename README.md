@@ -7,6 +7,10 @@
 
 A manuscript can meet the word limit and still bury its findings under lengthy appendices. A reference can be real and still fail to support the sentence citing it. This [Agent Skill](https://agentskills.io/specification) helps authors spot both problems before submission.
 
+## v2.0.0 · Optional local MCP
+
+[Install and test the Crossref checker](MCP.md) with a local stdio client and Node.js. Check up to 20 DOIs per call and compare title, first author, year and journal locally. Only DOIs leave the tool. The standalone v1 ZIP below provides the original 62 checks without MCP.
+
 ## Install in ChatGPT desktop
 
 **[Download the complete skill ZIP](https://github.com/user-attachments/files/36931301/academic-paper-auditor-v1.0.0.zip)** · [Open ChatGPT Skills](https://chatgpt.com/skills) · [Release notes](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v1.0.0)
