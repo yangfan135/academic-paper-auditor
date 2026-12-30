@@ -1,3 +1,7 @@
+# 2.0.1 · 2026-12-30
+
+Separate human setup from review instructions. Restrict external evidence handling. Add a gateway-protected DOI-only MCP worker and offline tests.
+
 # Changelog
 
 ## 2.0.0 · 2026-12-30

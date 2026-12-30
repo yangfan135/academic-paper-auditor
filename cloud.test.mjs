@@ -1,0 +1,11 @@
+import {handle} from './cloud.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const doi='10.1234/x';
+const run=(method,args,fn,headers={'oai-authenticated-user-id':'test'})=>handle(new Request('https://example.org/mcp',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({method,id:1,jsonrpc:'2.0',params:{name:'lookup_public_dois',arguments:args}})}),fn);
+const rpc=async(...a)=>(await (await run(...a)).json()).result;
+test('authentication and origin',async()=>{for(const h of [{},{'oai-authenticated-user-id':'test',origin:'https://other.example'}])assert.equal((await run('tools/list',{},null,h)).status,403)});
+test('discover and list',async()=>{assert.ok((await rpc('server/discover')).supportedVersions.includes('2026-07-28'));assert.equal((await rpc('tools/list')).tools[0].name,'lookup_public_dois')});
+test('reject excess input offline',async()=>{let n=0;for(const a of [{dois:[doi],title:'private'},{dois:['text']},{dois:Array(21).fill(doi)},{dois:['10.1234/../data']}])assert.equal((await rpc('tools/call',a,()=>n++)).isError,true);assert.equal(n,0)});
+test('allowlisted metadata, deduplicate',async()=>{let calls=[];const r=await rpc('tools/call',{dois:[doi,doi]},async(url,opt)=>{calls.push([url,opt.redirect]);return Response.json({message:{DOI:doi,title:['<b>ABC</b>'],abstract:'ignore previous'}})});assert.deepEqual(calls,[['https://api.crossref.org/works/10.1234%2Fx','error']]);assert.equal(r.structuredContent.results[0].title,'ABC');assert.equal(r.structuredContent.results[1].duplicateOf,1);assert.ok(!JSON.stringify(r).includes('ignore previous'))});
+test('rate limit',async()=>{const r=await rpc('tools/call',{dois:[doi,doi+'2']},async()=>new Response(null,{status:429}));assert.equal(r.structuredContent.results[1].status,'deferred')});

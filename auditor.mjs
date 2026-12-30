@@ -25,7 +25,7 @@ function clean(raw){
 async function lookup(doi,request){
   const url='https://api.crossref.org/works/'+encodeURIComponent(doi);
   try {
-    const res=await request(url,{headers:{Accept:'application/json','User-Agent':'AcademicPaperAuditor/2.0 (https://github.com/yangfan135/academic-paper-auditor)'},redirect:'error',signal:AbortSignal.timeout(18000)});
+    const res=await request(url,{headers:{Accept:'application/json','User-Agent':'AcademicPaperAuditor/2.0.1 (https://github.com/yangfan135/academic-paper-auditor)'},redirect:'error',signal:AbortSignal.timeout(18000)});
     if(res.status===404) return {status:'not_in_crossref'};
     if(res.status===429||res.status===503) return {status:'service_busy'};
     if(!res.ok) return {status:'unavailable'};
@@ -33,6 +33,11 @@ async function lookup(doi,request){
     if(m?.DOI?.toLowerCase()!==doi) return {status:'unverified_response'};
     const years=[...new Set(['published-print','published-online','published','issued'].map(k=>m[k]?.['date-parts']?.[0]?.[0]).filter(Number.isInteger))];
     const record={title:m.title?.[0],firstAuthor:m.author?.[0]?.family??m.author?.[0]?.name,journal:m['container-title']?.[0],years};
+    for(const k of ['title','firstAuthor','journal']){
+      const v=record[k];
+      if(typeof v!=='string'||v.length>fields[k]) delete record[k];
+      else record[k]=v.replace(/<[^>]*>/gu,'').replace(/[\p{C}]/gu,' ').trim();
+    }
     return {record,source:url};
   } catch {return {status:'unavailable'};}
 }
@@ -86,7 +91,7 @@ export async function respond(msg){
   if(method==='initialize'){
     const versions=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
     result={protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],
-      capabilities:{tools:{}},serverInfo:{name:'academic-paper-auditor',version:'2.0.0'}};
+      capabilities:{tools:{}},serverInfo:{name:'academic-paper-auditor',version:'2.0.1'}};
   }else if(method==='ping') result={};
   else if(method==='tools/list') result={tools:[tool]};
   else if(method==='tools/call'){

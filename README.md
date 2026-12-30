@@ -7,13 +7,13 @@
 
 A manuscript can meet the word limit and still bury its findings under lengthy appendices. A reference can be real and still fail to support the sentence citing it. This [Agent Skill](https://agentskills.io/specification) helps authors spot both problems before submission.
 
-## v2.0.0 · Optional local MCP
+## v2.0.1 · Reference checking
 
-[Install and test the Crossref checker](MCP.md) with a local stdio client and Node.js. Check up to 20 DOIs per call and compare title, first author, year and journal locally. Only DOIs leave the tool. The standalone v1 ZIP below provides the original 62 checks without MCP.
+[Local setup and private hosted access](SETUP.md) · [Tool formats](MCP.md). The hosted tool accepts only public DOIs. The local tool compares citation fields on your computer. Run node --test auditor.test.mjs cloud.test.mjs for offline tests.
 
 ## Install in ChatGPT desktop
 
-**[Download the complete skill ZIP](https://github.com/user-attachments/files/36931301/academic-paper-auditor-v1.0.0.zip)** · [Open ChatGPT Skills](https://chatgpt.com/skills) · [Release notes](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v1.0.0)
+**[Download the complete skill ZIP](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.0.1/academic-paper-auditor-v2.0.1.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.0.1)
 
 In **Plugins → Skills**, search Installed for **academic paper auditor**. If absent, choose **Add → Upload from your computer** and select the ZIP without extracting it. After the scan, open a new chat and ask for a manuscript review. This standalone package requires no Agensi connection or API key.
 
