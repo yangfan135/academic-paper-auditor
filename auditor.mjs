@@ -25,7 +25,7 @@ function clean(raw){
 async function lookup(doi,request){
   const url='https://api.crossref.org/works/'+encodeURIComponent(doi);
   try {
-    const res=await request(url,{headers:{Accept:'application/json','User-Agent':'AcademicPaperAuditor/2.0.1 (https://github.com/yangfan135/academic-paper-auditor)'},redirect:'error',signal:AbortSignal.timeout(18000)});
+    const res=await request(url,{headers:{Accept:'application/json','User-Agent':'AcademicPaperAuditor/2.1.0 (https://github.com/yangfan135/academic-paper-auditor)'},redirect:'error',signal:AbortSignal.timeout(18000)});
     if(res.status===404) return {status:'not_in_crossref'};
     if(res.status===429||res.status===503) return {status:'service_busy'};
     if(!res.ok) return {status:'unavailable'};
@@ -36,7 +36,7 @@ async function lookup(doi,request){
     for(const k of ['title','firstAuthor','journal']){
       const v=record[k];
       if(typeof v!=='string'||v.length>fields[k]) delete record[k];
-      else record[k]=v.replace(/<[^>]*>/gu,'').replace(/[\p{C}]/gu,' ').trim();
+      else record[k]=v.replace(/<[^>]*>/gu,'').replace(/[\p{C}]/gu,' ').trim().replaceAll('&amp;','&');
     }
     return {record,source:url};
   } catch {return {status:'unavailable'};}
@@ -91,7 +91,7 @@ export async function respond(msg){
   if(method==='initialize'){
     const versions=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
     result={protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],
-      capabilities:{tools:{}},serverInfo:{name:'academic-paper-auditor',version:'2.0.1'}};
+      capabilities:{tools:{}},serverInfo:{name:'academic-paper-auditor',version:'2.1.0'}};
   }else if(method==='ping') result={};
   else if(method==='tools/list') result={tools:[tool]};
   else if(method==='tools/call'){

@@ -1,0 +1,14 @@
+import {handle} from './cloud.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const page=await handle(new Request('https://example.org/'));
+const script=await (await handle(new Request('https://example.org/check.js'))).text();
+const elements={},calls=[];
+const element=()=>({children:[],append(e){this.children.push(e)},replaceChildren(){this.children=[]}});
+const ctx=vm.createContext({document:{getElementById:id=>elements[id]??=element(),createElement:element},AbortSignal,TextDecoder,Response,setTimeout,fetch:async url=>{calls.push(url);return Response.json({message:{DOI:'10.1234/a',title:['<b>Title</b>'],'container-title':['A &amp; B']}})}});
+vm.runInContext(script,ctx);
+test('web route and CSP',async()=>{assert.equal(page.status,200);assert.match(page.headers.get('content-security-policy'),/connect-src https:\/\/api.crossref.org/);assert.ok((await page.text()).includes('/check.js'))});
+test('reject manuscript and excess lines',async()=>{for(const value of ['manuscript text','10.1234/a?text','10.1234/a\n'.repeat(21)]){elements.list.value=value;await elements.go.onclick();assert.equal(calls.length,0)}});
+test('direct requests, order, entities and duplicates',async()=>{elements.list.value='https://doi.org/10.1234/A\ndoi:10.1234/a';await elements.go.onclick();assert.deepEqual(calls,['https://api.crossref.org/works/10.1234%2Fa']);assert.equal(elements.results.children.length,2);assert.match(elements.results.children[1].children[0].textContent,/重复/);assert.match(elements.results.children[0].children[2].textContent,/A & B/)});
+test('CSV quotes and neutralizes formulas',()=>{assert.equal(ctx.csvCell('=1+1'),'"\'=1+1"');assert.equal(ctx.csvCell('a"b'),'"a""b"')});

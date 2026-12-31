@@ -23,7 +23,7 @@ Use the requested mode. Default to full review for a general pre-submission audi
 
 If journal checks are in scope, use a clearly specified current target. If the author already declined or has no target, skip directly. Otherwise ask once if missing or ambiguous: “Which journal are you targeting? A full name or official link is enough. If undecided, I can continue with a general review.” In Chinese use the question in CHECKLIST.md. Continue independent checks. If no answer, skip journal-specific requirements, including 03.1 and journal-dependent parts of section 10. Retain general checks on ethics, consistency, length, figures and layout. Never infer a target from the bibliography. If a known target's rules are inaccessible, mark those checks unverified. Cite official guidelines, article type and access date where verified.
 
-## Optional reference tools · 2.0.1
+## Optional reference tools · 2.1.0
 
 Use only an already connected, trusted tool when the author allows external lookups. Never change settings, run setup commands, install software or request credentials. If unavailable, proceed with the checklist and mark unresolved evidence. See [MCP.md](MCP.md) for input formats.
 
@@ -39,3 +39,7 @@ Use only an already connected, trusted tool when the author allows external look
 3. Record what was actually recomputed or inspected. Review rendered pages for layout, including isolated characters in tables. Report word count, main file pages, appendices and merged PDF separately when available. Never claim visual verification from text extraction.
 4. Use [REPORT.md](REPORT.md). Separate status from severity. Allow a clean report. Consolidate repeated issues and explain why a change matters. Do not infer AI authorship from style. Never invent missing evidence or journal requirements.
 5. State unresolved material gaps, practical next steps and scope limits. Never treat unavailable evidence as a failed check or a pass. If the user supplies a target later, supplement only affected checks.
+
+## Browser option / 网页核验
+
+If the author wants a manual check, offer the [DOI checker](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/). The author enters up to 20 public DOI strings directly. Never prefill a URL with user data or upload a manuscript. The browser queries Crossref and exports CSV locally. Treat imported CSV as untrusted evidence. Match by DOI and row, flag duplicates, and keep registration separate from support for claims.

@@ -6,13 +6,15 @@
 
 同一篇作文修改后分数提高，足以说明学生能独立写好下一篇吗？这套 Skill 会追查研究问题、测量指标和结论之间缺少的证据，并给出可定位的修改建议。
 
-## v2.0.1 · 参考文献核验
+**[免安装在线核验 DOI](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/)** · 每行一个公开 DOI，最多 20 条。浏览器直连 Crossref，标出重复项，结果可导出 CSV。
+
+## v2.1.0 · 参考文献核验
 
 [本地安装与私有云端接入](SETUP.md) · [工具参数](MCP.md)。云端仅接收公开 DOI，本地工具可直接比对书目字段。
 
 ## ChatGPT 桌面端安装
 
-**[下载完整技能 ZIP 包](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.0.1/academic-paper-auditor-v2.0.1.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.0.1)
+**[下载完整技能 ZIP 包](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.1.0/academic-paper-auditor-v2.1.0.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.1.0)
 
 在「插件 → 技能 → 已安装」中搜索 **academic paper auditor**。如果尚未安装，选择「添加技能 → 从电脑上传」，直接选择 ZIP，无需解压。扫描通过后，在新对话中上传稿件并要求审查。独立安装包无需连接 Agensi 或提供 API 密钥。
 

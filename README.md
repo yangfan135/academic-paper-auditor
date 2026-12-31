@@ -7,13 +7,15 @@
 
 A manuscript can meet the word limit and still bury its findings under lengthy appendices. A reference can be real and still fail to support the sentence citing it. This [Agent Skill](https://agentskills.io/specification) helps authors spot both problems before submission.
 
-## v2.0.1 · Reference checking
+**[Check DOIs online](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/)** · No installation. Paste up to 20 public DOIs, one per line. The browser queries Crossref directly and can export CSV.
 
-[Local setup and private hosted access](SETUP.md) · [Tool formats](MCP.md). The hosted tool accepts only public DOIs. The local tool compares citation fields on your computer. Run node --test auditor.test.mjs cloud.test.mjs for offline tests.
+## v2.1.0 · Reference checking
+
+[Local setup and private hosted access](SETUP.md) · [Tool formats](MCP.md). The hosted tool accepts only public DOIs. The local tool compares citation fields on your computer. Run node --test auditor.test.mjs cloud.test.mjs web.test.mjs for offline tests.
 
 ## Install in ChatGPT desktop
 
-**[Download the complete skill ZIP](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.0.1/academic-paper-auditor-v2.0.1.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.0.1)
+**[Download the complete skill ZIP](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.1.0/academic-paper-auditor-v2.1.0.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.1.0)
 
 In **Plugins → Skills**, search Installed for **academic paper auditor**. If absent, choose **Add → Upload from your computer** and select the ZIP without extracting it. After the scan, open a new chat and ask for a manuscript review. This standalone package requires no Agensi connection or API key.
 
