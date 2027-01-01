@@ -1,3 +1,8 @@
+# 2.1.1 · 2027-01-01
+
+- Add optional human feedback, separate opt-in web and hosted MCP counters and a 7/30/90-day public dashboard. No automatic local telemetry.
+- 自愿评价及改进建议，按天汇总。默认不发送统计，原有 62 项检查可独立使用。
+
 # 2.1.0 · 2026-12-31
 
 Browser DOI checker with no installation, duplicate detection, CSV export and clear handling of missing records. Keep authenticated MCP and local checks available. Decode escaped ampersands in journal names.
