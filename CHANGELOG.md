@@ -1,3 +1,8 @@
+# 2.2.0 · 2027-01-01
+
+- Local DOCX and PDF layout checks for 10.8 and 10.9. Separate merged-file page counts, shared section pages, table wrapping and visual review candidates. No upload or tracking.
+- 新增可选本地排版检查，保留原有 62 项及自愿反馈。统计服务沿用 2.1.1，不统计本地检查次数。
+
 # 2.1.1 · 2027-01-01
 
 - Add optional human feedback, separate opt-in web and hosted MCP counters and a 7/30/90-day public dashboard. No automatic local telemetry.

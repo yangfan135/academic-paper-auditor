@@ -12,13 +12,17 @@
 
 本地不自动上报。每次审查可自愿提交一次，评分和问题类别可跳过。网页及云端工具默认关闭统计。仅保存每日汇总，不含用户标识、稿件和 DOI。数据可重复，不代表用户数或留存率。
 
-## v2.1.1 · 参考文献核验
+## v2.2.0 · Word 与 PDF 排版检查
+
+上传 Word 和同版 PDF 后，可以说「检查页数、附录、表格单字占行和图注分离，给出具体页码和改法」。有投稿系统合并稿时请单独注明。只有 Word 时仅核查结构。支持本地 Python 的客户端可运行[离线检查器](LAYOUT.md)，其他客户端按指南目检。
+
+## 参考文献核验
 
 [本地安装与私有云端接入](SETUP.md) · [工具参数](MCP.md)。云端仅接收公开 DOI，本地工具可直接比对书目字段。
 
 ## ChatGPT 桌面端安装
 
-**[下载完整技能 ZIP 包](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.1.1/academic-paper-auditor-v2.1.1.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.1.1)
+**[下载完整技能 ZIP 包](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.2.0/academic-paper-auditor-v2.2.0.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.2.0)
 
 在「插件 → 技能 → 已安装」中搜索 **academic paper auditor**。如果尚未安装，选择「添加技能 → 从电脑上传」，直接选择 ZIP，无需解压。扫描通过后，在新对话中上传稿件并要求审查。独立安装包无需连接 Agensi 或提供 API 密钥。
 
