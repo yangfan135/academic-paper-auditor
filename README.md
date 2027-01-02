@@ -11,19 +11,23 @@ A manuscript can meet the word limit and still bury its findings under lengthy a
 
 [Optional review feedback](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/feedback) · [Public daily totals](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/stats)
 
-Only submit once per review. Local reviews never report automatically. Web and hosted MCP batch counts require opt-in. Daily totals exclude identities, manuscripts and DOIs. Reports are voluntary and may repeat. They cannot measure unique users or retention.
+Only submit once per review. Local reviews never report automatically. Web batch counts require opt-in. Daily totals exclude identities, manuscripts and DOIs. Reports are voluntary and may repeat. They cannot measure unique users or retention.
 
-## v2.2.0 · Word and PDF layout
+**[免安装排版检查 · Check DOCX and PDF in your browser](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/layout)**
+
+Inspect table wrapping and PDF page limits without uploading files. Export TXT locally. Word configuration notes are hidden by default.
+
+## v2.3.0 · Word and PDF layout
 
 Attach the DOCX and matching PDF and ask for a page-by-page review of tables, captions and appendix length. Label any merged submission PDF separately. Use the [offline checker](LAYOUT.md) with local Python or follow the visual review steps. DOCX alone provides structure only.
 
 ## Reference checking
 
-[Local setup and private hosted access](SETUP.md) · [Tool formats](MCP.md). The hosted tool accepts only public DOIs. The local tool compares citation fields on your computer. Run node --test auditor.test.mjs cloud.test.mjs web.test.mjs metrics.test.mjs for offline tests.
+[Local setup](SETUP.md) · [Tool formats](MCP.md). The browser queries Crossref directly. The optional local client compares bibliographic fields. Run node --test for offline tests.
 
 ## Install in ChatGPT desktop
 
-**[Download the complete skill ZIP](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.2.0/academic-paper-auditor-v2.2.0.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.2.0)
+**[Download the complete skill ZIP](https://github.com/yangfan135/academic-paper-auditor/releases/download/v2.3.0/academic-paper-auditor-v2.3.0.zip)** · [ChatGPT Skills](https://chatgpt.com/skills) · [Release](https://github.com/yangfan135/academic-paper-auditor/releases/tag/v2.3.0)
 
 In **Plugins → Skills**, search Installed for **academic paper auditor**. If absent, choose **Add → Upload from your computer** and select the ZIP without extracting it. After the scan, open a new chat and ask for a manuscript review. This standalone package requires no Agensi connection or API key.
 
@@ -72,3 +76,7 @@ Use synthetic examples in public issues. Never post confidential manuscripts or 
 Maintained by **yangfan135** · [Change log](CHANGELOG.md)
 
 [MIT License](LICENSE)
+
+## Browser build
+
+Run `node build-web.mjs` from the repository root to bundle the website worker. Browser libraries use their own licenses. PDF.js 6.5.438 (Apache-2.0, pdf-LICENSE.txt) and fflate 0.8.2 (MIT, zip-LICENSE.txt) are served from the same origin. No external script requests are needed. The installable skill ZIP excludes website dependencies.

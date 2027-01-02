@@ -104,3 +104,27 @@ class Layout(unittest.TestCase):
             layout.inspect(bad)
         with self.assertRaises(ValueError):
             layout.audit(self.pdf,pdf=self.pdf)
+
+class Quiet(unittest.TestCase):
+    def test_defaults(self):
+        with TemporaryDirectory() as d:
+            f=Path(d)/"simple.docx"
+            doc=Document()
+            doc.add_table(rows=3,cols=2)
+            doc.save(f)
+            self.assertEqual(layout.audit(f)["source"]["findings"],[])
+            info=layout.audit(f,settings=True)["source"]
+            self.assertEqual(info["findings"],[])
+            self.assertEqual({i["level"] for i in info["settings"]},{"info"})
+            self.assertEqual(len(info["settings"]),2)
+    def test_last(self):
+        with TemporaryDirectory() as d:
+            f=Path(d)/"short.pdf"
+            c=canvas.Canvas(str(f))
+            for i in range(2):
+                c.drawString(80,770,"Short text")
+                c.showPage()
+            c.save()
+            rows=layout.audit(f,limit=1)["source"]["findings"]
+            self.assertEqual([(i["page"],i["level"]) for i in rows if i["code"]=="space"],[(1,"review")])
+            self.assertEqual(rows[-1]["level"],"confirmed")

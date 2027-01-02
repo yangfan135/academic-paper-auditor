@@ -1,4 +1,4 @@
-"""Academic Paper Auditor 2.2.0. Local, read-only DOCX / PDF inspection."""
+"""Academic Paper Auditor 2.3.0. Local, read-only DOCX / PDF inspection."""
 import argparse
 import json
 import re
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 TAIL = re.compile(r"[\u3400-\u9fff]")
 CAP = re.compile(r"^(figure|fig\.?|table|图|表)\s*[A-Za-z]?\d+(?:[.-]\d+)*(?!\d)", re.I)
 HEAD = re.compile(r"^(?:\d+(?:\.\d+)*[.、]?\s+.{1,55}|第[一二三四五六七八九十\d]+[章节].{0,35}|引言|讨论|结论|研究方法|结果|introduction|methods|results|discussion|conclusion[s]?)$", re.I)
@@ -26,7 +26,7 @@ TIPS = {
 
 
 def flag(out, code, **where):
-    out["findings"].append(dict(code=code, action=TIPS[code], **where))
+    out["findings"].append(dict(level="confirmed" if code=="limit" else "review", code=code, action=TIPS[code], **where))
 
 
 def single(lines):
@@ -39,7 +39,7 @@ def stacked(lines):
     return len(parts) >= 3 and all(TAIL.fullmatch(v) for v in parts)
 
 
-def word(path):
+def word(path, include_settings=False):
     from lxml import etree as et
     w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     result = dict(format="docx", pages=None, tables=0, findings=[],
@@ -62,7 +62,7 @@ def word(path):
     for i, table in enumerate(body.iter(w+"tbl"), 1):
         result["tables"] = i
         rows = table.findall(w+"tr")
-        if len(rows) > 1 and not enabled(rows[0], "tblHeader"):
+        if include_settings and len(rows) > 1 and not enabled(rows[0], "tblHeader"):
             flag(result, "repeat_header", table=i, evidence="首行未显式设置重复 / No explicit repeat flag")
         split = []
         for r, row in enumerate(rows, 1):
@@ -75,8 +75,11 @@ def word(path):
                     lines.extend(text.splitlines())
                 if single(lines):
                     flag(result, "single_tail", table=i, row=r, column=c, evidence="显式分行 / Explicit break")
-        if split:
+        if include_settings and split:
             flag(result, "row_split", table=i, rows=split, evidence="未显式禁止跨页，非实测 / No explicit block, verify in PDF")
+    if include_settings:
+        result["settings"] = [dict(f,level="info") for f in result["findings"] if f["code"] in ("row_split","repeat_header")]
+        result["findings"] = [f for f in result["findings"] if f["code"] not in ("row_split","repeat_header")]
     return result
 
 
@@ -144,7 +147,7 @@ def inspect_pdf(path):
                 if y1 > .78*h:
                     prev = (n, grid, header)
             occupied = [v["bottom"] for v in lines+images]+[t.bbox[3] for t in tables]
-            if not occupied or max(occupied) < h*.53:
+            if n < result["pages"] and occupied and max(occupied) < h*.53:
                 flag(result, "space", page=n, bottom_percent=round(100*(1-max(occupied,default=0)/h)))
             for j, line in enumerate(lines):
                 text = line["text"].strip()
@@ -177,8 +180,8 @@ def inspect(path):
     raise ValueError("Expected .pdf or .docx")
 
 
-def audit(source, pdf=None, merged=None, limit=None, target="main"):
-    primary = inspect(source)
+def audit(source, pdf=None, merged=None, limit=None, target="main", settings=False):
+    primary = word(source, True) if settings and Path(source).suffix.lower()==".docx" else inspect(source)
     out = {"version": VERSION, "source": primary, "page_limit": None}
     if pdf:
         if primary["format"] != "docx" or Path(pdf).suffix.lower() != ".pdf":
@@ -207,6 +210,7 @@ def main():
     parser.add_argument("--merged", help="submission system PDF")
     parser.add_argument("--limit",type=int,help="confirmed whole-file page limit only")
     parser.add_argument("--target",choices=["main","merged"],default="main")
+    parser.add_argument("--settings", action="store_true", help="Include Word configuration separately")
     args=parser.parse_args()
     try:
         data=audit(**vars(args))

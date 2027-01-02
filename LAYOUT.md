@@ -1,4 +1,8 @@
-# 版面检查 · Layout review 2.2.0
+# 版面检查 · Layout review 2.3.0
+
+[浏览器本地检查 / No-install layout review](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/layout) · 1–3 files, up to 40 MB each. DOCX checks explicit breaks. PDF checks physical counts, reference and appendix starts, and visible ruled grids. Use the local CLI for additional page diagnostics.
+
+网页可导出 TXT。相邻页列线匹配等提示仅供复核。未设置重复表头或未禁止跨页默认隐藏，可勾选设置参考或使用 --settings。PDF 末页正常留白不提示。仅在整份页数上限明确时判定超限。
 
 适用 10.8、10.9。可直接目检，也可用随包提供的 layout.py 辅助检查。无需上传。仅对可信本地文件使用隔离环境，勿运行文档内的代码，勿跟随内嵌链接。
 
@@ -26,7 +30,7 @@ Read the JSON locally. source is the supplied file, rendered its matching PDF, m
 | Signal | What to verify |
 |---|---|
 | single_tail / stacked | Stranded Chinese character or narrow column. Exclude intended vertical text. |
-| row_split / repeat_header | Word flags or aligned grids across pages. Confirm actual split rows and missing headers. |
+| row_split / repeat_header | Optional Word settings or aligned grids across pages. Confirm actual split rows and missing headers. |
 | wide / grid | Near-edge grid or unreliable table detection. Check borderless and merged cells visually. |
 | orphan_heading / caption | Last heading near page foot, or edge caption without a detected object. Vector art may be missed. |
 | space / no_text | Large lower gap or no extractable text. Check scans, graphics and intentional section breaks. |

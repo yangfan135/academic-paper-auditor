@@ -27,11 +27,4 @@ test('web sharing opt in, deduplicated, can be disabled',async()=>{
  for(const v of [false,true,false]){(el.shareCounts??=element()).checked=v;await el.go.onclick()}
  assert.deepEqual(events,[{kind:'web',count:1,matched:1}]);
 });
-test('MCP private by default; count only explicitly shared batches; failure isolated',async()=>{
- const run=async(opt,d=db,status=200)=>handle(new Request(origin+'/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':'private'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'lookup_public_dois',arguments:{dois:['10.1234/a'],...opt}}})}),async()=>Response.json({message:{DOI:'10.1234/a'}},{status}),d);
- await run({});await run({shareCounts:false});await run({shareCounts:true});await run({shareCounts:true},db,503);
- const data=await read();assert.equal(data.find(x=>x.metric==='mcp').n,2);assert.equal(data.find(x=>x.metric==='failed').n,1);
- assert.doesNotMatch(JSON.stringify(data),/private|10\.1234/);
- assert.equal((await (await run({shareCounts:true},null)).json()).result.structuredContent.countsSaved,false);
-});
 test('form and report delivered',async()=>{for(const path of ['/feedback','/stats','/']){const html=await(await handle(new Request(origin+path))).text();for(const id of ['reply','checker','shareCounts','stats'])assert.ok(html.includes('id="'+id+'"'))}});

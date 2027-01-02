@@ -30,7 +30,7 @@ Record word count and counting rule, applicable page limit, total pages, appendi
 | Main PDF | | | | | | |
 | Merged PDF | | | | | | |
 
-Separate structural warnings and visual evidence. Give page, printed label or page-local table index, row, column, proposed correction and pages to recheck. Mark uninspected pages and undetected sections unverified.
+Hide Word configuration unless requested. Separate confirmed limits, review candidates and visual evidence. Give page, printed label or page-local table index, row, column, proposed correction and pages to recheck. Mark uninspected pages and undetected sections unverified.
 
 ## Coverage and follow-up / 覆盖与复查
 

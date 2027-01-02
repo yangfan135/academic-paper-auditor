@@ -1,3 +1,8 @@
+# 2.3.0 · 2027-01-02
+
+- [免安装排版检查](https://academic-paper-auditor-yangfan135.zestyamber4096.chatgpt.site/layout)。DOCX 设置默认隐藏，PDF 末页留白不报警，可导出 TXT。合并原定 2.2.1 修复。
+- Retired hosted DOI lookup. Direct browser checks and local stdio remain. Local layout checks send no files or usage counts.
+
 # 2.2.0 · 2027-01-01
 
 - Local DOCX and PDF layout checks for 10.8 and 10.9. Separate merged-file page counts, shared section pages, table wrapping and visual review candidates. No upload or tracking.
