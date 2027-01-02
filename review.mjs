@@ -118,7 +118,13 @@ function show(name,o){
  if(!o.bad.length&&!o.review.length)line('p','已检查范围内未发现需提示的项目。')
  $('result').append(section);report+='\n'
 }
-function clear(){report='';$('result').replaceChildren();$('save').hidden=true;$('state').textContent='等待检查'}
+function clear(){
+ if($('save').hasAttribute('href'))URL.revokeObjectURL($('save').href)
+ $('save').removeAttribute('href')
+ $('copy').hidden=true
+ $('plain').value=''
+ $('copy').open=false
+ report='';$('result').replaceChildren();$('save').hidden=true;$('state').textContent='等待检查'}
 for(let k of ['files','limit','config'])$(k).oninput=clear
 $('reset').onclick=()=>{clear();$('files').value='';$('limit').value='';$('config').checked=false}
 $('run').onclick=async()=>{
@@ -137,6 +143,22 @@ $('run').onclick=async()=>{
    else throw Error()
   }catch(e){o.review.push(e.message==='size'?'文件超过 40 MB':e.message==='pages'?'超过 500 页': '无法完成解析，请核对文件格式、密码或浏览器版本。未检查部分请目检。')}
   show(f.name,o)
- }}finally{lock(false);$('state').textContent='已处理 '+fs.length+' 个文件';$('save').hidden=!report}
+ }}finally{lock(false);$('state').textContent='已处理 '+fs.length+' 个文件';if(report){
+  const text='排版检查 v2.3.0\n'+report
+  $('plain').value=text
+  $('copy').hidden=false
+  $('save').href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}))
+  $('save').hidden=false
+ }}
 }
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF排版检查 v2.3.0\n'+report],{type:'text/plain;charset=utf-8'}));a.download='layout-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+$('selectAll').onclick=async()=>{
+ const field=$('plain')
+ field.focus()
+ field.select()
+ try{
+  await navigator.clipboard.writeText(field.value)
+  $('state').textContent='已复制报告'
+  $('copied').textContent='已复制报告'
+ }catch{$('copied').textContent='已选中全文，请按 Ctrl+C 或长按复制'}
+}
+$('copy').ontoggle=()=>{$('copied').textContent=''}

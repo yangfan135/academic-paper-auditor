@@ -8,6 +8,7 @@
 <small>仅在期刊按整份文件计页时填写。分别比较每份 PDF，不累加。若参考文献或附录免计，请留空。</small>
 <p><input id="config" type="checkbox"> 显示 Word 表格分页设置（仅供参考）</p>
 <div class="row"><div><button id="run">开始检查</button><button id="reset">清空</button></div><span id="state" role="status">等待选择文件</span></div></section>
-<div id="result"></div><button hidden id="save">导出检查报告 TXT</button>
+<div id="result"></div><a hidden id="save" download="layout-report.txt">导出检查报告 TXT</a>
+<details id="copy" hidden><summary>查看或复制报告全文</summary><p>若浏览器限制下载，可复制以下文本保存在本机。</p><textarea readonly id="plain" aria-label="报告全文" rows="10" style="width:100%;font:inherit"></textarea><button id="selectAll">复制全文</button><span role="status" id="copied"></span></details>
 <details open><summary>检查范围与限制</summary><p>DOCX 检查显式换行。实际页数和自动折行以 PDF 为准。PDF 最多 500 页，按独立标题估算参考文献和附录起始页，在清晰的有框线表格中查找中文单字落行、逐字换行。扫描件、三线表、合并单元格、竖排及复杂字体请逐页目检。程序不判断期刊是否接收。</p></details>
 <footer>v2.3.0 · 本地解析 · <a href="/pdf-LICENSE.txt">PDF.js</a> · <a href="/zip-LICENSE.txt">fflate</a></footer></main><script type="module" src="/review.mjs"></script></html>
